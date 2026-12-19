@@ -47,48 +47,93 @@ $('saveJob').onclick=()=>{const cars=read('cars'),i=$('jobCar').value;if(!cars[i
 ['parts','labor','extra','reserve'].forEach(id=>$(id).addEventListener('input',()=>{const sum=['parts','labor','extra'].reduce((a,k)=>a+(+$(k).value||0),0);$('total').textContent=(sum*(1+(+$('reserve').value||0)/100)).toFixed(2).replace('.',',')+' zł'}));
 
 const catalogMake=$('catalogMake'),catalogModel=$('catalogModel'),catalogSearch=$('catalogSearch'),catalogResults=$('catalogResults'),catalogAdd=$('catalogAdd');
-let selectedCatalog=null;
-function initCatalog(){
- if(!window.MOTO_CATALOG)return;
- catalogMake.innerHTML='<option value="">Wszystkie marki</option>'+[...new Set(MOTO_CATALOG.map(x=>x.make))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');
- renderCatalog();
+let selectedCatalog=null, vehicleIndex=null, vehicleCache={}, activeCatalogRows=[];
+async function loadVehicleIndex(){
+ if(vehicleIndex)return vehicleIndex;
+ const r=await fetch('./data/vehicles/index.json',{cache:'no-cache'});
+ if(!r.ok)throw new Error('Nie udało się pobrać indeksu marek');
+ vehicleIndex=await r.json();
+ const options=vehicleIndex.makes.map(x=>'<option value="'+esc(x.slug)+'">'+esc(x.name)+'</option>').join('');
+ catalogMake.innerHTML='<option value="">Wybierz markę (216 dostępnych)</option>'+options;
+ refreshDiagnosisMakes();
+ return vehicleIndex;
 }
-function renderCatalog(){
- const q=(catalogSearch.value||'').toLowerCase(),mk=catalogMake.value,md=catalogModel.value;
- const models=[...new Set(MOTO_CATALOG.filter(x=>!mk||x.make===mk).map(x=>x.model))].sort();
- catalogModel.innerHTML='<option value="">Wszystkie modele</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');
- const rows=MOTO_CATALOG.filter(x=>(!mk||x.make===mk)&&(!md||x.model===md)&&(!q||(x.make+' '+x.model+' '+x.years.join(' ')).toLowerCase().includes(q)));
- catalogResults.innerHTML=rows.slice(0,100).map((x,i)=>'<div class="item"><div class="row"><div><b>'+esc(x.make+' '+x.model)+'</b><small>'+esc(x.years.join(' • '))+' · '+esc(x.type)+'</small></div><button type="button" data-pick="'+MOTO_CATALOG.indexOf(x)+'" class="secondary">Wybierz</button></div></div>').join('')||'<p>Brak wyników. Spróbuj innej nazwy.</p>';
- catalogResults.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selectedCatalog=MOTO_CATALOG[+b.dataset.pick];catalogAdd.disabled=false;catalogResults.querySelectorAll('.item').forEach(x=>x.style.borderColor='var(--line)');b.closest('.item').style.borderColor='var(--cyan)';});
+async function loadMakeData(slug){
+ if(vehicleCache[slug])return vehicleCache[slug];
+ const item=(vehicleIndex||await loadVehicleIndex()).makes.find(x=>x.slug===slug);
+ if(!item)throw new Error('Nie znaleziono marki w indeksie');
+ const r=await fetch(item.url);
+ if(!r.ok)throw new Error('Nie udało się pobrać danych marki '+item.name);
+ const raw=await r.json();
+ const rows=[];
+ (raw.makes||[]).forEach(m=>(m.models||[]).forEach(model=>{
+  const generations=(model.generations||[]).map(g=>({
+   name:g.name,yearStart:g.yearStart,yearEnd:g.yearEnd,bodyType:g.bodyType,
+   engines:(g.engines||[]).map(e=>({label:e.label,fuelType:e.fuelType,cylinders:e.cylinders,displacementCc:e.displacementCc,powerHp:e.powerHp,torqueNm:e.torqueNm,transmission:e.transmission,drivetrain:e.drivetrain}))
+  }));
+  rows.push({make:m.name||item.name,model:model.name,years:generations.map(g=>g.yearStart?(g.yearStart+(g.yearEnd?'–'+g.yearEnd:'–obecnie')):g.name),type:generations.some(g=>(g.bodyType||'').toLowerCase().includes('van'))?'dostawczy':'pojazd',generations});
+ }));
+ vehicleCache[slug]=rows;
+ return rows;
 }
-catalogMake.addEventListener('change',()=>{selectedCatalog=null;catalogAdd.disabled=true;renderCatalog()});
-catalogModel.addEventListener('change',()=>{selectedCatalog=null;catalogAdd.disabled=true;renderCatalog()});
-catalogSearch.addEventListener('input',()=>{selectedCatalog=null;catalogAdd.disabled=true;renderCatalog()});
+async function initCatalog(){
+ try{await loadVehicleIndex();renderCatalog()}catch(e){catalogResults.innerHTML='<p>Nie można załadować katalogu. Sprawdź połączenie z internetem i odśwież aplikację.</p>'}
+}
+async function renderCatalog(){
+ const slug=catalogMake.value,q=(catalogSearch.value||'').toLowerCase();
+ selectedCatalog=null;catalogAdd.disabled=true;
+ if(!slug){catalogModel.innerHTML='<option value="">Najpierw wybierz markę</option>';catalogResults.innerHTML='<p>Wybierz markę, aby załadować jej modele, generacje i silniki.</p>';return}
+ catalogResults.innerHTML='<p>Ładowanie modeli i danych technicznych…</p>';
+ try{
+  activeCatalogRows=await loadMakeData(slug);
+  const models=[...new Set(activeCatalogRows.map(x=>x.model))].sort((a,b)=>a.localeCompare(b,'pl'));
+  const prev=catalogModel.value;
+  catalogModel.innerHTML='<option value="">Wszystkie modele ('+models.length+')</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');
+  if(models.includes(prev))catalogModel.value=prev;
+  const md=catalogModel.value;
+  const rows=activeCatalogRows.filter(x=>(!md||x.model===md)&&(!q||(x.make+' '+x.model+' '+x.years.join(' ')).toLowerCase().includes(q)));
+  catalogResults.innerHTML=rows.slice(0,100).map((x,i)=>'<div class="item"><div class="row"><div><b>'+esc(x.make+' '+x.model)+'</b><small>'+esc(x.generations.length+' generacji · '+x.generations.reduce((n,g)=>n+g.engines.length,0)+' wariantów silnika')+'</small></div><button type="button" data-pick="'+i+'" class="secondary">Wybierz</button></div></div>').join('')||'<p>Brak wyników dla podanego wyszukiwania.</p>';
+  catalogResults.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selectedCatalog=rows[+b.dataset.pick];catalogAdd.disabled=false;catalogResults.querySelectorAll('.item').forEach(x=>x.style.borderColor='var(--line)');b.closest('.item').style.borderColor='var(--cyan)';});
+ }catch(e){catalogResults.innerHTML='<p>Błąd ładowania danych: '+esc(e.message)+'</p>'}
+}
+catalogMake.addEventListener('change',()=>{catalogModel.value='';renderCatalog()});
+catalogModel.addEventListener('change',renderCatalog);
+catalogSearch.addEventListener('input',renderCatalog);
 catalogAdd.onclick=()=>{if(!selectedCatalog)return;const a=read('cars');a.push({make:selectedCatalog.make,model:selectedCatalog.model,year:$('catalogYear').value||'',engine:$('catalogEngine').value||'',mileage:'',vin:'',catalogType:selectedCatalog.type,catalogYears:selectedCatalog.years.join(', ')});save('cars',a);refresh();show('garage');};
-
 function refreshDiagnosisMakes(){
- const make=$('diagMake'),previous=make.value,catalog=window.MOTO_CATALOG||[],garage=read('cars');
- const makes=[...new Set([...catalog.map(x=>x.make),...garage.map(x=>x.make)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
- make.innerHTML='<option value="">Wybierz markę</option>'+makes.map(x=>'<option>'+esc(x)+'</option>').join('');
- if(makes.includes(previous))make.value=previous;
+ const make=$('diagMake'),previous=make.value;
+ if(!vehicleIndex)return;
+ make.innerHTML='<option value="">Wybierz markę</option>'+vehicleIndex.makes.map(x=>'<option value="'+esc(x.slug)+'">'+esc(x.name)+'</option>').join('');
+ if(previous)make.value=previous;
 }
 function initDiagnosisVehiclePicker(){
- const make=$('diagMake'),model=$('diagModel'),generation=$('diagGeneration');
- make.addEventListener('change',()=>{
-  const mk=make.value,catalog=window.MOTO_CATALOG||[],garage=read('cars');
-  const models=[...new Set(catalog.filter(x=>x.make===mk).map(x=>x.model))];
-  garage.filter(x=>x.make===mk).forEach(x=>{if(!models.includes(x.model))models.push(x.model)});
-  model.innerHTML='<option value="">Wybierz model</option>'+models.sort((a,b)=>a.localeCompare(b,'pl')).map(x=>'<option>'+esc(x)+'</option>').join('');
-  model.disabled=!mk;generation.innerHTML='<option value="">Najpierw wybierz model</option>';generation.disabled=true;
+ const make=$('diagMake'),model=$('diagModel'),generation=$('diagGeneration'),engine=$('diagEngine');
+ make.addEventListener('change',async()=>{
+  const slug=make.value;
+  model.innerHTML='<option value="">Ładowanie modeli…</option>';model.disabled=true;
+  generation.innerHTML='<option value="">Najpierw wybierz model</option>';generation.disabled=true;engine.value='';
+  if(!slug){model.innerHTML='<option value="">Najpierw wybierz markę</option>';return}
+  try{
+   const rows=await loadMakeData(slug),models=[...new Set(rows.map(x=>x.model))].sort((a,b)=>a.localeCompare(b,'pl'));
+   model.innerHTML='<option value="">Wybierz model ('+models.length+')</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');
+   model.disabled=false;
+  }catch(e){model.innerHTML='<option value="">Błąd ładowania danych</option>'}
  });
- model.addEventListener('change',()=>{
-  const mk=make.value,md=model.value,catalog=window.MOTO_CATALOG||[],garage=read('cars');
-  const entries=catalog.filter(x=>x.make===mk&&x.model===md),years=[...new Set(entries.flatMap(x=>x.years||[]))];
-  garage.filter(x=>x.make===mk&&x.model===md&&x.year).forEach(x=>{if(!years.includes(String(x.year)))years.push(String(x.year))});
-  generation.innerHTML='<option value="">Wybierz generację / rocznik</option>'+years.map(x=>'<option>'+esc(x)+'</option>').join('');
-  generation.disabled=!md;
+ model.addEventListener('change',async()=>{
+  const rows=await loadMakeData(make.value),entry=rows.find(x=>x.model===model.value);
+  const gens=entry?entry.generations:[];
+  generation.innerHTML='<option value="">Wybierz generację / rocznik</option>'+gens.map((g,i)=>'<option value="'+i+'">'+esc(g.name+(g.yearStart?' · '+g.yearStart+(g.yearEnd?'–'+g.yearEnd:'–obecnie'):''))+'</option>').join('');
+  generation.disabled=!entry;
+  engine.value='';
+  engine.setAttribute('list','diagEngineOptions');
+  let dl=$('diagEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='diagEngineOptions';engine.after(dl)}
+  dl.innerHTML='';
  });
- refreshDiagnosisMakes();
+ generation.addEventListener('change',async()=>{
+  const rows=await loadMakeData(make.value),entry=rows.find(x=>x.model===model.value),g=entry&&entry.generations[+generation.value];
+  let dl=$('diagEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='diagEngineOptions';engine.after(dl)}
+  dl.innerHTML=(g?g.engines:[]).map(e=>'<option value="'+esc(e.label)+'">'+esc([e.fuelType,e.powerHp?e.powerHp+' HP':'',e.displacementCc?e.displacementCc+' cm³':''].filter(Boolean).join(' · '))+'</option>').join('');
+ });
 }
 initDiagnosisVehiclePicker();
 initCatalog();
