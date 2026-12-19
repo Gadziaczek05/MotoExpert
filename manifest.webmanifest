@@ -1,0 +1,10 @@
+{
+  "name": "MotoExpert",
+  "short_name": "MotoExpert",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111e",
+  "theme_color": "#071426",
+  "description": "Demonstracyjna aplikacja motoryzacyjna"
+}
