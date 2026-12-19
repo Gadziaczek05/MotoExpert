@@ -1,0 +1,14 @@
+create extension if not exists pgcrypto;
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,display_name text,created_at timestamptz not null default now());
+create table if not exists public.vehicles(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,make text not null,model text not null,year integer check(year is null or year between 1886 and 2100),engine text,vin text check(vin is null or length(vin)=17),mileage integer check(mileage is null or mileage>=0),created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.service_records(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,vehicle_id uuid not null references public.vehicles(id) on delete cascade,service_date date not null default current_date,mileage integer check(mileage is null or mileage>=0),title text not null,description text,parts_cost numeric(12,2) not null default 0 check(parts_cost>=0),labor_cost numeric(12,2) not null default 0 check(labor_cost>=0),created_at timestamptz not null default now());
+create table if not exists public.diagnostic_records(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,vehicle_id uuid references public.vehicles(id) on delete set null,code text not null,title text,notes text,status text not null default 'open' check(status in ('open','verified','resolved')),created_at timestamptz not null default now());
+alter table public.profiles enable row level security; alter table public.vehicles enable row level security; alter table public.service_records enable row level security; alter table public.diagnostic_records enable row level security;
+create policy "profiles_select_own" on public.profiles for select using(id=auth.uid());
+create policy "profiles_update_own" on public.profiles for update using(id=auth.uid()) with check(id=auth.uid());
+create policy "vehicles_own_all" on public.vehicles for all using(user_id=auth.uid()) with check(user_id=auth.uid());
+create policy "service_records_own_all" on public.service_records for all using(user_id=auth.uid()) with check(user_id=auth.uid());
+create policy "diagnostic_records_own_all" on public.diagnostic_records for all using(user_id=auth.uid()) with check(user_id=auth.uid());
+create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into public.profiles(id,display_name) values(new.id,coalesce(new.raw_user_meta_data->>'display_name','')); return new; end; $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
