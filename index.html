@@ -30,7 +30,7 @@ label{display:block;color:#b8c9da;font-size:12px;margin:10px 0}input,select,text
 <section class="view" id="calculator"><div class="eyebrow">PLANOWANIE WYDATKÓW</div><h1>Kalkulator napraw</h1><div class="panel"><div class="grid"><label>Części (zł)<input id="parts" type="number" min="0" value="0"></label><label>Robocizna (zł)<input id="labor" type="number" min="0" value="0"></label><label>Materiały dodatkowe (zł)<input id="extra" type="number" min="0" value="0"></label><label>Rezerwa (%)<input id="reserve" type="number" min="0" value="10"></label></div><div class="result"><small>ORIENTACYJNY KOSZT CAŁKOWITY</small><h1 id="total">0,00 zł</h1></div><p class="muted">Kalkulator nie pobiera cen rynkowych. Wprowadź własne kwoty.</p></div></section>
 </main>
 <nav class="bottom"><button class="active" data-view="home"><span>⌂</span>Start</button><button data-view="catalog"><span>▤</span>Katalog</button><button data-view="garage"><span>▣</span>Garaż</button><button data-view="diagnosis"><span>◉</span>Diagnoza</button><button data-view="obd"><span>⌕</span>OBD2</button><button data-view="service"><span>⚙</span>Serwis</button></nav>
-<script>window.MOTO_CATALOG = [{"make":"Audi","model":"A1","years":["2010–2018","2018–obecnie"],"type":"osobowy"},{"make":"Audi","model":"A3","years":["1996–2003","2003–2012","2012–2020","2020–obecnie"],"type":"osobowy"},{"make":"Audi","model":"A4","years":["1994–2001","2001–2008","2008–2015","2015–2024"],"type":"osobowy"},{"make":"Audi","model":"A6","years":["1994–2004","2004–2011","2011–2018","2018–obecnie"],"type":"osobowy"},{"make":"Audi","model":"Q5","years":["2008–2017","2017–obecnie"],"type":"SUV"},{"make":"BMW","model":"Seria 1","years":["2004–2011","2011–2019","2019–obecnie"],"type":"osobowy"},{"make":"BMW","model":"Seria 3","years":["1990–1998","1998–2005","2005–2013","2012–2019","2019–obecnie"],"type":"osobowy"},{"make":"BMW","model":"Seria 5","years":["1995–2003","2003–2010","2010–2017","2017–obecnie"],"type":"osobowy"},{"make":"BMW","model":"X1","years":["2009–2015","2015–2022","2022–obecnie"],"type":"SUV"},{"make":"BMW","model":"X3","years":["2003–2010","2010–2017","2017–obecnie"],"type":"SUV"},{"make":"Citroën","model":"C3","years":["2002–2009","2009–2016","2016–2024","2024–obecnie"],"type":"osobowy"},{"make":"Citroën","model":"C4","years":["2004–2010","2010–2018","2020–obecnie"],"type":"osobowy"},{"make":"Dacia","model":"Duster","years":["2010–2017","2017–2024","2024–obecnie"],"type":"SUV"},{"make":"Dacia","model":"Sandero","years":["2008–2012","2012–2020","2020–obecnie"],"type":"osobowy"},{"make":"Fiat","model":"500","years":["2007–obecnie"],"type":"osobowy"},{"make":"Fiat","model":"Panda","years":["2003–2012","2012–2024","2024–obecnie"],"type":"osobowy"},{"make":"Ford","model":"Fiesta","years":["1989–1995","1995–2002","2002–2008","2008–2017","2017–2023"],"type":"osobowy"},{"make":"Ford","model":"Focus","years":["1998–2004","2004–2011","2011–2018","2018–obecnie"],"type":"osobowy"},{"make":"Ford","model":"Kuga","years":["2008–2012","2012–2019","2019–obecnie"],"type":"SUV"},{"make":"Ford","model":"Transit","years":["2000–2006","2006–2013","2013–obecnie"],"type":"dostawczy"},{"make":"Honda","model":"Civic","years":["1995–2000","2000–2005","2005–2011","2011–2017","2017–obecnie"],"type":"osobowy"},{"make":"Honda","model":"CR-V","years":["1995–2001","2001–2006","2006–2012","2012–2018","2018–obecnie"],"type":"SUV"},{"make":"Hyundai","model":"i20","years":["2008–2014","2014–2020","2020–obecnie"],"type":"osobowy"},{"make":"Hyundai","model":"i30","years":["2007–2012","2012–2017","2017–obecnie"],"type":"osobowy"},{"make":"Hyundai","model":"Tucson","years":["2004–2009","2009–2015","2015–2020","2020–obecnie"],"type":"SUV"},{"make":"Kia","model":"Ceed","years":["2006–2012","2012–2018","2018–obecnie"],"type":"osobowy"},{"make":"Kia","model":"Sportage","years":["1993–2004","2004–2010","2010–2015","2015–2021","2021–obecnie"],"type":"SUV"},{"make":"Mazda","model":"3","years":["2003–2009","2009–2013","2013–2019","2019–obecnie"],"type":"osobowy"},{"make":"Mazda","model":"6","years":["2002–2008","2007–2012","2012–2023"],"type":"osobowy"},{"make":"Mazda","model":"CX-5","years":["2012–2017","2017–obecnie"],"type":"SUV"},{"make":"Mercedes-Benz","model":"Klasa A","years":["1997–2004","2004–2012","2012–2018","2018–obecnie"],"type":"osobowy"},{"make":"Mercedes-Benz","model":"Klasa C","years":["1993–2000","2000–2007","2007–2014","2014–2021","2021–obecnie"],"type":"osobowy"},{"make":"Mercedes-Benz","model":"Klasa E","years":["1995–2002","2002–2009","2009–2016","2016–2023","2023–obecnie"],"type":"osobowy"},{"make":"Mercedes-Benz","model":"Sprinter","years":["1995–2006","2006–2018","2018–obecnie"],"type":"dostawczy"},{"make":"Nissan","model":"Qashqai","years":["2006–2013","2013–2021","2021–obecnie"],"type":"SUV"},{"make":"Nissan","model":"Juke","years":["2010–2019","2019–obecnie"],"type":"SUV"},{"make":"Opel","model":"Astra","years":["1991–1998","1998–2004","2004–2009","2009–2015","2015–2021","2021–obecnie"],"type":"osobowy"},{"make":"Opel","model":"Corsa","years":["1993–2000","2000–2006","2006–2014","2014–2019","2019–obecnie"],"type":"osobowy"},{"make":"Opel","model":"Insignia","years":["2008–2017","2017–2022"],"type":"osobowy"},{"make":"Opel","model":"Vivaro","years":["2001–2014","2014–2019","2019–obecnie"],"type":"dostawczy"},{"make":"Peugeot","model":"208","years":["2012–2019","2019–obecnie"],"type":"osobowy"},{"make":"Peugeot","model":"308","years":["2007–2013","2013–2021","2021–obecnie"],"type":"osobowy"},{"make":"Peugeot","model":"3008","years":["2009–2016","2016–2023","2023–obecnie"],"type":"SUV"},{"make":"Peugeot","model":"Boxer","years":["1994–2006","2006–2014","2014–obecnie"],"type":"dostawczy"},{"make":"Renault","model":"Clio","years":["1990–1998","1998–2005","2005–2012","2012–2019","2019–obecnie"],"type":"osobowy"},{"make":"Renault","model":"Megane","years":["1995–2002","2002–2008","2008–2016","2016–2024"],"type":"osobowy"},{"make":"Renault","model":"Captur","years":["2013–2019","2019–obecnie"],"type":"SUV"},{"make":"Renault","model":"Trafic","years":["2001–2014","2014–obecnie"],"type":"dostawczy"},{"make":"Škoda","model":"Fabia","years":["1999–2007","2007–2014","2014–2021","2021–obecnie"],"type":"osobowy"},{"make":"Škoda","model":"Octavia","years":["1996–2004","2004–2013","2012–2020","2020–obecnie"],"type":"osobowy"},{"make":"Škoda","model":"Superb","years":["2001–2008","2008–2015","2015–2024","2024–obecnie"],"type":"osobowy"},{"make":"Škoda","model":"Kodiaq","years":["2016–2024","2024–obecnie"],"type":"SUV"},{"make":"Toyota","model":"Auris","years":["2006–2012","2012–2018"],"type":"osobowy"},{"make":"Toyota","model":"Corolla","years":["1992–1997","1997–2002","2001–2007","2006–2013","2013–2018","2018–obecnie"],"type":"osobowy"},{"make":"Toyota","model":"Yaris","years":["1999–2005","2005–2011","2011–2020","2020–obecnie"],"type":"osobowy"},{"make":"Toyota","model":"RAV4","years":["1994–2000","2000–2005","2005–2012","2012–2018","2018–obecnie"],"type":"SUV"},{"make":"Volkswagen","model":"Golf","years":["1991–1997","1997–2003","2003–2008","2008–2012","2012–2020","2020–obecnie"],"type":"osobowy"},{"make":"Volkswagen","model":"Passat","years":["1993–1997","1996–2005","2005–2010","2010–2014","2014–2023"],"type":"osobowy"},{"make":"Volkswagen","model":"Polo","years":["1994–2001","2001–2009","2009–2017","2017–obecnie"],"type":"osobowy"},{"make":"Volkswagen","model":"Tiguan","years":["2007–2016","2016–2024","2024–obecnie"],"type":"SUV"},{"make":"Volkswagen","model":"Transporter","years":["1990–2003","2003–2015","2015–obecnie"],"type":"dostawczy"},{"make":"Volkswagen","model":"Caddy","years":["1995–2003","2003–2015","2015–2020","2020–obecnie"],"type":"dostawczy"},{"make":"Volvo","model":"S60","years":["2000–2009","2010–2018","2018–obecnie"],"type":"osobowy"},{"make":"Volvo","model":"V60","years":["2010–2018","2018–obecnie"],"type":"osobowy"},{"make":"Volvo","model":"XC60","years":["2008–2017","2017–obecnie"],"type":"SUV"},{"make":"Tesla","model":"Model 3","years":["2017–obecnie"],"type":"elektryczny"},{"make":"Tesla","model":"Model Y","years":["2020–obecnie"],"type":"elektryczny"},{"make":"Tesla","model":"Model S","years":["2012–obecnie"],"type":"elektryczny"},{"make":"Tesla","model":"Model X","years":["2015–obecnie"],"type":"elektryczny"}];</script>
+<script src="./vehicle-catalog.js"></script><script>window.MOTO_CATALOG = [];</script>
 <script>
 const $=id=>document.getElementById(id);const read=k=>JSON.parse(localStorage.getItem('mx_'+k)||'[]');const save=(k,v)=>localStorage.setItem('mx_'+k,JSON.stringify(v));
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));window.scrollTo(0,0)}
@@ -47,96 +47,21 @@ $('saveJob').onclick=()=>{const cars=read('cars'),i=$('jobCar').value;if(!cars[i
 ['parts','labor','extra','reserve'].forEach(id=>$(id).addEventListener('input',()=>{const sum=['parts','labor','extra'].reduce((a,k)=>a+(+$(k).value||0),0);$('total').textContent=(sum*(1+(+$('reserve').value||0)/100)).toFixed(2).replace('.',',')+' zł'}));
 
 const catalogMake=$('catalogMake'),catalogModel=$('catalogModel'),catalogSearch=$('catalogSearch'),catalogResults=$('catalogResults'),catalogAdd=$('catalogAdd');
-let selectedCatalog=null, vehicleIndex=null, vehicleCache={}, activeCatalogRows=[];
-async function loadVehicleIndex(){
- if(vehicleIndex)return vehicleIndex;
- const r=await fetch('./data/vehicles/index.json',{cache:'no-cache'});
- if(!r.ok)throw new Error('Nie udało się pobrać indeksu marek');
- vehicleIndex=await r.json();
- const options=vehicleIndex.makes.map(x=>'<option value="'+esc(x.slug)+'">'+esc(x.name)+'</option>').join('');
- catalogMake.innerHTML='<option value="">Wybierz markę (216 dostępnych)</option>'+options;
- refreshDiagnosisMakes();
- return vehicleIndex;
-}
-async function loadMakeData(slug){
- if(vehicleCache[slug])return vehicleCache[slug];
- const item=(vehicleIndex||await loadVehicleIndex()).makes.find(x=>x.slug===slug);
- if(!item)throw new Error('Nie znaleziono marki w indeksie');
- const r=await fetch(item.url);
- if(!r.ok)throw new Error('Nie udało się pobrać danych marki '+item.name);
- const raw=await r.json();
- const rows=[];
- (raw.makes||[]).forEach(m=>(m.models||[]).forEach(model=>{
-  const generations=(model.generations||[]).map(g=>({
-   name:g.name,yearStart:g.yearStart,yearEnd:g.yearEnd,bodyType:g.bodyType,
-   engines:(g.engines||[]).map(e=>({label:e.label,fuelType:e.fuelType,cylinders:e.cylinders,displacementCc:e.displacementCc,powerHp:e.powerHp,torqueNm:e.torqueNm,transmission:e.transmission,drivetrain:e.drivetrain}))
-  }));
-  rows.push({make:m.name||item.name,model:model.name,years:generations.map(g=>g.yearStart?(g.yearStart+(g.yearEnd?'–'+g.yearEnd:'–obecnie')):g.name),type:generations.some(g=>(g.bodyType||'').toLowerCase().includes('van'))?'dostawczy':'pojazd',generations});
- }));
- vehicleCache[slug]=rows;
- return rows;
-}
-async function initCatalog(){
- try{await loadVehicleIndex();renderCatalog()}catch(e){catalogResults.innerHTML='<p>Nie można załadować katalogu. Sprawdź połączenie z internetem i odśwież aplikację.</p>'}
-}
-async function renderCatalog(){
- const slug=catalogMake.value,q=(catalogSearch.value||'').toLowerCase();
- selectedCatalog=null;catalogAdd.disabled=true;
- if(!slug){catalogModel.innerHTML='<option value="">Najpierw wybierz markę</option>';catalogResults.innerHTML='<p>Wybierz markę, aby załadować jej modele, generacje i silniki.</p>';return}
- catalogResults.innerHTML='<p>Ładowanie modeli i danych technicznych…</p>';
- try{
-  activeCatalogRows=await loadMakeData(slug);
-  const models=[...new Set(activeCatalogRows.map(x=>x.model))].sort((a,b)=>a.localeCompare(b,'pl'));
-  const prev=catalogModel.value;
-  catalogModel.innerHTML='<option value="">Wszystkie modele ('+models.length+')</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');
-  if(models.includes(prev))catalogModel.value=prev;
-  const md=catalogModel.value;
-  const rows=activeCatalogRows.filter(x=>(!md||x.model===md)&&(!q||(x.make+' '+x.model+' '+x.years.join(' ')).toLowerCase().includes(q)));
-  catalogResults.innerHTML=rows.slice(0,100).map((x,i)=>'<div class="item"><div class="row"><div><b>'+esc(x.make+' '+x.model)+'</b><small>'+esc(x.generations.length+' generacji · '+x.generations.reduce((n,g)=>n+g.engines.length,0)+' wariantów silnika')+'</small></div><button type="button" data-pick="'+i+'" class="secondary">Wybierz</button></div></div>').join('')||'<p>Brak wyników dla podanego wyszukiwania.</p>';
-  catalogResults.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selectedCatalog=rows[+b.dataset.pick];catalogAdd.disabled=false;catalogResults.querySelectorAll('.item').forEach(x=>x.style.borderColor='var(--line)');b.closest('.item').style.borderColor='var(--cyan)';});
- }catch(e){catalogResults.innerHTML='<p>Błąd ładowania danych: '+esc(e.message)+'</p>'}
-}
-catalogMake.addEventListener('change',()=>{catalogModel.value='';renderCatalog()});
-catalogModel.addEventListener('change',renderCatalog);
-catalogSearch.addEventListener('input',renderCatalog);
-catalogAdd.onclick=()=>{if(!selectedCatalog)return;const a=read('cars');a.push({make:selectedCatalog.make,model:selectedCatalog.model,year:$('catalogYear').value||'',engine:$('catalogEngine').value||'',mileage:'',vin:'',catalogType:selectedCatalog.type,catalogYears:selectedCatalog.years.join(', ')});save('cars',a);refresh();show('garage');};
-function refreshDiagnosisMakes(){
- const make=$('diagMake'),previous=make.value;
- if(!vehicleIndex)return;
- make.innerHTML='<option value="">Wybierz markę</option>'+vehicleIndex.makes.map(x=>'<option value="'+esc(x.slug)+'">'+esc(x.name)+'</option>').join('');
- if(previous)make.value=previous;
-}
-function initDiagnosisVehiclePicker(){
- const make=$('diagMake'),model=$('diagModel'),generation=$('diagGeneration'),engine=$('diagEngine');
- make.addEventListener('change',async()=>{
-  const slug=make.value;
-  model.innerHTML='<option value="">Ładowanie modeli…</option>';model.disabled=true;
-  generation.innerHTML='<option value="">Najpierw wybierz model</option>';generation.disabled=true;engine.value='';
-  if(!slug){model.innerHTML='<option value="">Najpierw wybierz markę</option>';return}
-  try{
-   const rows=await loadMakeData(slug),models=[...new Set(rows.map(x=>x.model))].sort((a,b)=>a.localeCompare(b,'pl'));
-   model.innerHTML='<option value="">Wybierz model ('+models.length+')</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('');
-   model.disabled=false;
-  }catch(e){model.innerHTML='<option value="">Błąd ładowania danych</option>'}
- });
- model.addEventListener('change',async()=>{
-  const rows=await loadMakeData(make.value),entry=rows.find(x=>x.model===model.value);
-  const gens=entry?entry.generations:[];
-  generation.innerHTML='<option value="">Wybierz generację / rocznik</option>'+gens.map((g,i)=>'<option value="'+i+'">'+esc(g.name+(g.yearStart?' · '+g.yearStart+(g.yearEnd?'–'+g.yearEnd:'–obecnie'):''))+'</option>').join('');
-  generation.disabled=!entry;
-  engine.value='';
-  engine.setAttribute('list','diagEngineOptions');
-  let dl=$('diagEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='diagEngineOptions';engine.after(dl)}
-  dl.innerHTML='';
- });
- generation.addEventListener('change',async()=>{
-  const rows=await loadMakeData(make.value),entry=rows.find(x=>x.model===model.value),g=entry&&entry.generations[+generation.value];
-  let dl=$('diagEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='diagEngineOptions';engine.after(dl)}
-  dl.innerHTML=(g?g.engines:[]).map(e=>'<option value="'+esc(e.label)+'">'+esc([e.fuelType,e.powerHp?e.powerHp+' HP':'',e.displacementCc?e.displacementCc+' cm³':''].filter(Boolean).join(' · '))+'</option>').join('');
- });
-}
+let selectedCatalog=null;
+function catalogEntryList(){return window.MOTO_CATALOG||[]}
+function setCatalogModels(){const mk=catalogMake.value,models=[...new Set(catalogEntryList().filter(x=>!mk||x.make===mk).map(x=>x.model))].sort((a,b)=>a.localeCompare(b,'pl'));catalogModel.innerHTML='<option value="">Wszystkie modele</option>'+models.map(x=>'<option>'+esc(x)+'</option>').join('')}
+async function loadSelectedMake(mk){if(!mk)return[];try{catalogResults.innerHTML='<p>Wczytuję modele i generacje marki '+esc(mk)+'…</p>';const entries=await window.VehicleDB.loadMake(mk);window.MOTO_CATALOG=entries;setCatalogModels();renderCatalog();refreshDiagnosisMakes();return entries}catch(e){catalogResults.innerHTML='<p>Nie udało się pobrać danych tej marki. Sprawdź połączenie z internetem i spróbuj ponownie.</p>';return[]}}
+function initCatalog(){catalogMake.innerHTML='<option value="">Wybierz markę</option>'+window.VehicleDB.makes.map(x=>'<option>'+esc(x)+'</option>').join('');setCatalogModels();catalogResults.innerHTML='<p>Wybierz markę, aby wczytać jej modele, generacje i warianty silników.</p>'}
+function renderCatalog(){const md=catalogModel.value,q=(catalogSearch.value||'').toLowerCase(),rows=catalogEntryList().filter(x=>(!md||x.model===md)&&(!q||(x.make+' '+x.model+' '+(x.years||[]).join(' ')+' '+(x.engines||[]).map(e=>e.label).join(' ')).toLowerCase().includes(q)));catalogResults.innerHTML=rows.slice(0,150).map((x,i)=>'<div class="item"><div class="row"><div><b>'+esc(x.make+' '+x.model)+'</b><small>'+esc((x.years||[]).join(' • '))+' · '+esc(x.type||'pojazd')+' · '+(x.engines||[]).length+' wariantów silnika</small></div><button type="button" data-pick="'+i+'" class="secondary">Wybierz</button></div></div>').join('')||'<p>Brak wyników w załadowanej marce.</p>';catalogResults.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{selectedCatalog=rows[+b.dataset.pick];catalogAdd.disabled=false;catalogResults.querySelectorAll('.item').forEach(x=>x.style.borderColor='var(--line)');b.closest('.item').style.borderColor='var(--cyan)';const engines=selectedCatalog.engines||[];let dl=$('catalogEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='catalogEngineOptions';$('catalogEngine').after(dl)}$('catalogEngine').setAttribute('list','catalogEngineOptions');dl.innerHTML=engines.map(e=>'<option value="'+esc(e.label)+'">').join('')})}
+catalogMake.addEventListener('change',async()=>{selectedCatalog=null;catalogAdd.disabled=true;catalogModel.innerHTML='<option>Wczytywanie…</option>';await loadSelectedMake(catalogMake.value)});
+catalogModel.addEventListener('change',()=>{selectedCatalog=null;catalogAdd.disabled=true;renderCatalog()});
+catalogSearch.addEventListener('input',()=>{selectedCatalog=null;catalogAdd.disabled=true;renderCatalog()});
+catalogAdd.onclick=()=>{if(!selectedCatalog)return;const a=read('cars');a.push({make:selectedCatalog.make,model:selectedCatalog.model,year:$('catalogYear').value||'',engine:$('catalogEngine').value||'',mileage:'',vin:'',catalogType:selectedCatalog.type,catalogYears:(selectedCatalog.years||[]).join(', ')});save('cars',a);refresh();show('garage')};
+function refreshDiagnosisMakes(){const make=$('diagMake'),previous=make.value,garage=read('cars'),makes=[...new Set([...window.VehicleDB.makes,...garage.map(x=>x.make)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));make.innerHTML='<option value="">Wybierz markę</option>'+makes.map(x=>'<option>'+esc(x)+'</option>').join('');if(makes.includes(previous))make.value=previous}
+function initDiagnosisVehiclePicker(){const make=$('diagMake'),model=$('diagModel'),generation=$('diagGeneration');make.addEventListener('change',async()=>{const mk=make.value;model.innerHTML='<option>Wczytywanie modeli…</option>';model.disabled=true;generation.innerHTML='<option>Najpierw wybierz model</option>';generation.disabled=true;if(!mk){model.innerHTML='<option>Najpierw wybierz markę</option>';return}const catalog=await window.VehicleDB.loadMake(mk);window.MOTO_CATALOG=catalog;const models=[...new Set(catalog.map(x=>x.model))],garage=read('cars');garage.filter(x=>x.make===mk).forEach(x=>{if(!models.includes(x.model))models.push(x.model)});model.innerHTML='<option value="">Wybierz model</option>'+models.sort((a,b)=>a.localeCompare(b,'pl')).map(x=>'<option>'+esc(x)+'</option>').join('');model.disabled=false});model.addEventListener('change',()=>{const mk=make.value,md=model.value,catalog=window.MOTO_CATALOG||[],garage=read('cars'),entries=catalog.filter(x=>x.make===mk&&x.model===md),years=[...new Set(entries.flatMap(x=>x.years||[]))];garage.filter(x=>x.make===mk&&x.model===md&&x.year).forEach(x=>{if(!years.includes(String(x.year)))years.push(String(x.year))});generation.innerHTML='<option value="">Wybierz generację / rocznik</option>'+years.map(x=>'<option>'+esc(x)+'</option>').join('');generation.disabled=!md;const engines=[...new Map(entries.flatMap(x=>x.engines||[]).map(e=>[e.label,e])).values()];let dl=$('diagEngineOptions');if(!dl){dl=document.createElement('datalist');dl.id='diagEngineOptions';$('diagEngine').after(dl)}$('diagEngine').setAttribute('list','diagEngineOptions');dl.innerHTML=engines.map(e=>'<option value="'+esc(e.label)+'">').join('')});refreshDiagnosisMakes()}
+async function initializeVehicleCatalog(){try{await window.VehicleDB.init();initCatalog();refreshDiagnosisMakes()}catch(e){catalogResults.innerHTML='<p>Nie udało się pobrać listy marek. Sprawdź połączenie z internetem.</p>'}}
 initDiagnosisVehiclePicker();
-initCatalog();
+initializeVehicleCatalog();
 refresh();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
