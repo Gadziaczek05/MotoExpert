@@ -142,7 +142,7 @@ const useVin=$('useVinVehicle');if(useVin)useVin.onclick=async()=>{
   }
  }catch(e){alert('Odczytano VIN, ale nie udało się dopasować danych do katalogu. Marka, model i VIN pozostają w formularzu.')}
  finally{useVin.disabled=false;useVin.textContent='Użyj marki i modelu w formularzu garażu'}
-}}catch(e){out.innerHTML='<div class="result">Nie udało się połączyć z dekoderem VIN. Sprawdź internet i spróbuj ponownie. '+esc(e.message)+'</div>'}finally{btn.disabled=false;btn.textContent='Sprawdź VIN'}};
+}}}catch(e){out.innerHTML='<div class="result">Nie udało się połączyć z dekoderem VIN. Sprawdź internet i spróbuj ponownie. '+esc(e.message)+'</div>'}finally{btn.disabled=false;btn.textContent='Sprawdź VIN'}};
 
 initDiagnosisVehiclePicker();
 initializeVehicleCatalog();
