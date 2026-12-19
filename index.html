@@ -30,7 +30,31 @@ label{display:block;color:#b8c9da;font-size:12px;margin:10px 0}input,select,text
 <section class="view" id="calculator"><div class="eyebrow">PLANOWANIE WYDATKÓW</div><h1>Kalkulator napraw</h1><div class="panel"><div class="grid"><label>Części (zł)<input id="parts" type="number" min="0" value="0"></label><label>Robocizna (zł)<input id="labor" type="number" min="0" value="0"></label><label>Materiały dodatkowe (zł)<input id="extra" type="number" min="0" value="0"></label><label>Rezerwa (%)<input id="reserve" type="number" min="0" value="10"></label></div><div class="result"><small>ORIENTACYJNY KOSZT CAŁKOWITY</small><h1 id="total">0,00 zł</h1></div><p class="muted">Kalkulator nie pobiera cen rynkowych. Wprowadź własne kwoty.</p></div></section>
 </main>
 <nav class="bottom"><button class="active" data-view="home"><span>⌂</span>Start</button><button data-view="catalog"><span>▤</span>Katalog</button><button data-view="garage"><span>▣</span>Garaż</button><button data-view="diagnosis"><span>◉</span>Diagnoza</button><button data-view="obd"><span>⌕</span>OBD2</button><button data-view="service"><span>⚙</span>Serwis</button></nav>
-<script src="./vehicle-catalog.js"></script><script>window.MOTO_CATALOG = [];</script>
+<script>
+window.MOTO_CATALOG=[];
+window.VehicleDB={
+ index:null,makes:[],cache:{},
+ async init(){
+  if(this.index)return this.index;
+  const r=await fetch('./data/vehicles/index.json',{cache:'no-cache'});
+  if(!r.ok)throw new Error('Nie można pobrać indeksu katalogu');
+  this.index=await r.json();this.makes=this.index.makes.map(x=>x.name).sort((a,b)=>a.localeCompare(b,'pl'));return this.index;
+ },
+ async loadMake(name){
+  await this.init();if(this.cache[name])return this.cache[name];
+  const item=this.index.makes.find(x=>x.name===name||x.slug===name);
+  if(!item)throw new Error('Nie znaleziono marki');
+  const r=await fetch(item.url);if(!r.ok)throw new Error('Nie można pobrać danych marki');
+  const raw=await r.json(),rows=[];
+  (raw.makes||[]).forEach(m=>(m.models||[]).forEach(model=>{
+   const gens=model.generations||[],years=gens.map(g=>g.name+(g.yearStart?' · '+g.yearStart+(g.yearEnd?'–'+g.yearEnd:'–obecnie'):''));
+   const engines=gens.flatMap(g=>(g.engines||[]).map(e=>({...e,generation:g.name})));
+   rows.push({make:m.name||item.name,model:model.name,years,engines,type:gens.some(g=>/van|commercial/i.test(g.bodyType||''))?'dostawczy':'pojazd',generations:gens});
+  }));
+  this.cache[name]=rows;return rows;
+ }
+};
+</script>
 <script>
 const $=id=>document.getElementById(id);const read=k=>JSON.parse(localStorage.getItem('mx_'+k)||'[]');const save=(k,v)=>localStorage.setItem('mx_'+k,JSON.stringify(v));
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));window.scrollTo(0,0)}
